@@ -354,3 +354,39 @@ FROM employees;
 - `HAVING` 用于筛选分组后的结果。
 - `WHERE` 是分组前筛选，`HAVING` 是分组后筛选。
 - 聚合函数处理 `NULL` 时要特别注意。
+
+## 十六、SQL 的书写顺序与逻辑处理顺序
+
+学完基础查询、多表关联和分组统计后，可以把常见的查询子句放在一起对照。下面的两列分别从上往下看：
+
+<div class="sql-order-compare">
+  <section class="sql-order-card" aria-labelledby="sql-writing-title">
+    <h3 id="sql-writing-title">SQL 书写顺序</h3>
+    <ol>
+      <li><strong>SELECT</strong><span>选择输出列</span></li>
+      <li><strong>FROM</strong><span>指定数据来源</span></li>
+      <li><strong>JOIN</strong><span>写出要关联的表</span></li>
+      <li><strong>ON</strong><span>写出表之间的匹配条件</span></li>
+      <li><strong>WHERE</strong><span>筛选明细行</span></li>
+      <li><strong>GROUP BY</strong><span>分组</span></li>
+      <li><strong>HAVING</strong><span>筛选分组</span></li>
+      <li><strong>ORDER BY</strong><span>排序</span></li>
+      <li><strong>分页</strong><span>LIMIT 或 OFFSET FETCH</span></li>
+    </ol>
+  </section>
+  <section class="sql-order-card" aria-labelledby="sql-logical-title">
+    <h3 id="sql-logical-title">SQL 逻辑处理顺序</h3>
+    <ol>
+      <li><strong>FROM</strong><span>取得数据</span></li>
+      <li><strong>JOIN + ON</strong><span>按关联条件组合表；外连接还会保留未匹配行</span></li>
+      <li><strong>WHERE</strong><span>筛选明细行</span></li>
+      <li><strong>GROUP BY</strong><span>分组</span></li>
+      <li><strong>HAVING</strong><span>筛选分组</span></li>
+      <li><strong>SELECT</strong><span>生成输出列</span></li>
+      <li><strong>ORDER BY</strong><span>排序</span></li>
+      <li><strong>分页</strong><span>取指定范围</span></li>
+    </ol>
+  </section>
+</div>
+
+没有使用的子句可以跳过。例如单表查询无需 `JOIN ... ON`，不做分组统计时无需 `GROUP BY` 和 `HAVING`。`ON` 属于关联过程；尤其在外连接中，不能把 `ON` 与关联结果出来后的 `WHERE` 当成同一步。分页语法依数据库而异，见[第 9 章第六节](09_select_basic.md)。图表帮助理解查询结果的逻辑顺序，不代表数据库实际逐步执行的物理计划；复杂查询还可能涉及去重、窗口函数或集合操作。

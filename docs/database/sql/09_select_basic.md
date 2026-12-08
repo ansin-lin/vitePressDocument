@@ -15,40 +15,6 @@ WHERE 条件
 ORDER BY 排序列;
 ```
 
-SQL 的书写顺序与逻辑处理顺序不同。下面的两列分别从上往下看：
-
-<div class="sql-order-compare">
-  <section class="sql-order-card" aria-labelledby="sql-writing-title">
-    <h3 id="sql-writing-title">SQL 书写顺序</h3>
-    <ol>
-      <li><strong>SELECT</strong><span>选择输出列</span></li>
-      <li><strong>FROM</strong><span>指定数据来源</span></li>
-      <li><strong>JOIN</strong><span>写出要关联的表</span></li>
-      <li><strong>ON</strong><span>写出表之间的匹配条件</span></li>
-      <li><strong>WHERE</strong><span>筛选明细行</span></li>
-      <li><strong>GROUP BY</strong><span>分组</span></li>
-      <li><strong>HAVING</strong><span>筛选分组</span></li>
-      <li><strong>ORDER BY</strong><span>排序</span></li>
-      <li><strong>分页</strong><span>LIMIT 或 OFFSET FETCH</span></li>
-    </ol>
-  </section>
-  <section class="sql-order-card" aria-labelledby="sql-logical-title">
-    <h3 id="sql-logical-title">SQL 逻辑处理顺序</h3>
-    <ol>
-      <li><strong>FROM</strong><span>取得数据</span></li>
-      <li><strong>JOIN + ON</strong><span>按关联条件组合表；外连接还会保留未匹配行</span></li>
-      <li><strong>WHERE</strong><span>筛选明细行</span></li>
-      <li><strong>GROUP BY</strong><span>分组</span></li>
-      <li><strong>HAVING</strong><span>筛选分组</span></li>
-      <li><strong>SELECT</strong><span>生成输出列</span></li>
-      <li><strong>ORDER BY</strong><span>排序</span></li>
-      <li><strong>分页</strong><span>取指定范围</span></li>
-    </ol>
-  </section>
-</div>
-
-没有使用的子句可以跳过。例如本章的基础查询没有 `JOIN`、`ON`、`GROUP BY` 和 `HAVING`：`JOIN ... ON` 在[第 10 章多表查询](10_join_subquery_union.md)学习，分组与分组筛选在[第 11 章](11_groupby_aggregate.md)学习。`ON` 属于关联过程；尤其在外连接中，不能把 `ON` 与关联结果出来后的 `WHERE` 当成同一步。分页语法依数据库而异，见本章第六节。图表示帮助理解查询结果的逻辑顺序，不代表数据库实际逐步执行的物理计划；复杂查询还可能涉及去重、窗口函数或集合操作。
-
 ## 二、查询指定字段
 
 ```sql
